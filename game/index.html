@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Chain Rush</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">WORD<span>CHAIN</span>RUSH</div>
+    <div class="tagline">Every word starts where the last one ended. Beat the clock!</div>
+  </header>
+
+  <!-- TITLE / HOW TO PLAY -->
+  <section id="screen-title" class="screen">
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>A starter word appears. Type a word that <b>starts with the last letter</b> of the word before it.</li>
+        <li>Press <b>Enter</b> to play your word. Longer words score more and add more time.</li>
+        <li>Build a <b>streak</b> to raise your combo multiplier (up to x5). A wrong word costs 3 seconds and breaks the streak.</li>
+        <li>Watch for the <b>golden letter</b>: words containing it score triple points.</li>
+        <li>No repeats! Every 8 words you level up and the minimum word length grows.</li>
+      </ol>
+      <p class="controls">Controls: type with your keyboard, <b>Enter</b> to submit, <b>Backspace</b> to erase, <b>M</b> for sound. Buttons work with the mouse too.</p>
+    </div>
+    <div class="chain-demo" aria-hidden="true">
+      <span class="tile">CAT</span><span class="arrow">&#10132;</span>
+      <span class="tile">TIGER</span><span class="arrow">&#10132;</span>
+      <span class="tile">RABBIT</span><span class="arrow">&#10132;</span>
+      <span class="tile">TURTLE</span>
+    </div>
+    <button id="btn-start" class="big-btn">Start playing</button>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <div class="hud">
+      <div class="hud-box"><label>Score</label><div id="hud-score">0</div></div>
+      <div class="hud-box"><label>Combo</label><div id="hud-combo">x1</div></div>
+      <div class="hud-box"><label>Level</label><div id="hud-level">1</div></div>
+      <div class="hud-box"><label>Words</label><div id="hud-words">0</div></div>
+      <div class="hud-box golden"><label>Golden letter</label><div id="hud-golden">-</div></div>
+    </div>
+    <div class="timer-wrap"><div id="timer-bar"></div><span id="timer-text">60</span></div>
+
+    <div class="chain-strip" id="chain-strip"></div>
+
+    <div class="current-word">
+      <div class="cw-label">Last word</div>
+      <div id="cw-word" class="cw-word">CAT</div>
+      <div class="cw-next">Next word must start with <span id="cw-letter">T</span></div>
+    </div>
+
+    <div class="input-row">
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type your word...">
+      <button id="btn-submit" class="big-btn small">Play word</button>
+    </div>
+    <div id="feedback" class="feedback"></div>
+    <div id="popup-layer"></div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-over" class="screen hidden">
+    <h2 class="over-title">Time's up!</h2>
+    <div class="stats">
+      <div class="stat"><label>Final score</label><div id="st-score">0</div></div>
+      <div class="stat"><label>Words chained</label><div id="st-words">0</div></div>
+      <div class="stat"><label>Longest word</label><div id="st-longest">-</div></div>
+      <div class="stat"><label>Best combo</label><div id="st-combo">x1</div></div>
+      <div class="stat"><label>Level reached</label><div id="st-level">1</div></div>
+      <div class="stat"><label>Best score</label><div id="st-best">0</div></div>
+    </div>
+    <div class="chain-strip" id="chain-strip-over"></div>
+    <button id="btn-again" class="big-btn">Play again</button>
+  </section>
+
+  <footer>Word Chain Rush - an original word game. No network, no installs: just open and play.</footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
